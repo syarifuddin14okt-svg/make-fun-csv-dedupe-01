@@ -1,3 +1,4 @@
+// Emits the judged Node CSV-dedupe program as entry.txt, length-checked.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
