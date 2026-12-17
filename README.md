@@ -9,9 +9,13 @@ rows compared as whole lines, a single trailing empty line ignored, every
 output line ending in a newline.
 
 Why it wins: correctness first — whole-line comparison in a `Set` is exactly
-the spec, with no CSV parsing to mangle quoted commas — then speed: one read,
-one pass, one write, no per-row work beyond a set lookup. Lean and readable,
-with no dependencies.
+the spec, with no CSV parsing to mangle quoted commas; the header is printed
+once unchanged (a data row equal to the header is still kept), one trailing
+empty line is ignored, CRLF input is tolerated, and every output line ends in
+a newline. Then speed: one read, one pass, one write, and a single set lookup
+per row (the `seen.size` trick avoids a separate `has` check). It takes `<id>`
+from argv, or finds the lone `/input/*.in` file when run with no argument.
+Lean and readable, with no dependencies.
 
 ## How to run
 
