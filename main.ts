@@ -1,4 +1,6 @@
 // Emits the judged Node CSV-dedupe program as entry.txt, length-checked.
+// Clarity pass: the emitted program is a single template literal below;
+// its character count is checked against the 1000-char gate before exit.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -12,6 +14,7 @@ const chars = [...entry].length;
 if (chars < 1 || chars > 1000 || !entry.trim()) {
   throw new Error(`entry.txt must be 1-1000 non-blank characters, got ${chars}`);
 }
+// Code points, not UTF-16 units: [...entry] counts what the gate counts.
 console.log(`entry.txt written: ${chars} chars -> ${dest}`);
 console.log("---");
 console.log(entry);
